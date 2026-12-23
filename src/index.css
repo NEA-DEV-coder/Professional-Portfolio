@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  /* Strict Official Brand Palette */
+  --color-brand-blue: #8CCFFF;
+  --color-brand-white: #FFFFFF;
+  --color-brand-black: #111111;
+  --color-brand-grey-light: #F5F6F7;
+  --color-brand-grey-secondary: #666666;
+  --color-brand-border: #E4E6E9;
+
+  /* Editorial Typography */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #111111;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #FFFFFF;
+    color: #111111;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: #111111;
+  }
+
+  /* High-contrast accessible focus indicators */
+  :where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 3px;
+  }
+
+  /* Ensure dark surfaces use high-contrast Light Blue focus ring */
+  .focus-on-dark:focus-visible {
+    outline: 2px solid #8CCFFF;
+    outline-offset: 3px;
+  }
+
+  section[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  input, textarea, select {
+    font-size: max(1rem, 1em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Native Scrollspy support + IntersectionObserver fallback */
+.primary-nav-list {
+  scroll-target-group: auto;
+}
+
+.primary-nav-link {
+  position: relative;
+}
+
+.primary-nav-link:is(:target-current, .target-current) {
+  color: #111111;
+  font-weight: 600;
+}
+
+.primary-nav-link:is(:target-current, .target-current)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -2px;
+  block-size: 2px;
+  background-color: #8CCFFF;
+}
+
+/* Accessible visually-hidden utility (skip links & screen reader announcements) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native Modal Dialog containment per modern web standards */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+}
+
+dialog::backdrop {
+  background-color: rgba(17, 17, 17, 0.56);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Form validation after user interaction */
+.editorial-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.95rem;
+  background-color: #FFFFFF;
+  color: #111111;
+  border: 1px solid #C9CDD3;
+  border-radius: 2px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.editorial-input::placeholder {
+  color: #666666;
+  opacity: 0.78;
+}
+
+.editorial-input:hover {
+  border-color: #111111;
+}
+
+.editorial-input:focus {
+  border-color: #111111;
+}
+
+.editorial-input[aria-invalid="true"] {
+  border-color: #111111;
+  background-color: #F5F6F7;
+  box-shadow: inset 3px 0 0 #111111;
+}
+
+/* Editorial architectural hairline grid helper */
+.editorial-rule {
+  border-color: #E4E6E9;
+}
+
+/* Print CV / Resume sheet styling */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

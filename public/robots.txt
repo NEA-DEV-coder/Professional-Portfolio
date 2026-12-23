@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# Production build automatically inserts the real Sitemap URL when VITE_SITE_URL is set.
+Sitemap: https://YOUR_PRODUCTION_DOMAIN/sitemap.xml
